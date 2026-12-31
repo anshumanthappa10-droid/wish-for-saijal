@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A wish for Saijal</title>
+<meta name="claude:search" content="A romantic 2027 keepsake app for a girlfriend. Open the letter, watch the New Year countdown, flip through twelve monthly promises, add couple photos and tap for reasons she is loved.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Nunito:wght@400;700&display=swap">
+<style>
+[hidden]{display:none!important}
+/* layout: single phone column, night sky to midnight, photos as taped polaroids */
+:root{color-scheme:dark;--bg:#2a0f2e;--panel:#3b1a40;--fg:#fff0f3;--soft:#e7bfd0;--rose:#ff6f91;--gold:#ffd58a;--paper:#fffaf6;--ink:#4a1f3d}
+body{background:radial-gradient(circle at 50% 0,#6b2352,var(--bg) 60rem);color:var(--fg);font:16px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 3rem;text-align:center}
+h1,.script{font-family:'Dancing Script',cursive}
+h1{font-size:3.6rem;line-height:1.1;margin:.2em 0;color:var(--gold)}
+h2{font:italic 400 1.6rem Fraunces,serif;margin:2.8rem 0 1rem}
+button{font:700 1rem Nunito,sans-serif;border:0;border-radius:99px;padding:.8rem 1.5rem;background:var(--rose);color:#2a0f2e;cursor:pointer}
+button:focus-visible,label:focus-within,[contenteditable]:focus{outline:3px solid var(--gold)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;font-variant-numeric:tabular-nums}
+.count div{background:var(--panel);border-radius:12px;padding:.6rem 0;font-size:.8rem;color:var(--soft)}
+.count b{display:block;font:400 1.8rem Fraunces,serif;color:var(--fg)}
+.letter{background:var(--paper);color:var(--ink);padding:1.5rem;border-radius:6px;text-align:left;margin-top:1rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pola{background:var(--paper);color:var(--ink);padding:8px 8px 10px;transform:rotate(-3deg);box-shadow:0 8px 20px #0006;min-width:0}
+.pola:nth-child(even){transform:rotate(3deg)}
+.frame{display:grid;place-items:center;aspect-ratio:4/5;background:#f4d5dd;cursor:pointer;overflow:hidden;font-weight:700}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame input{position:absolute;opacity:0;width:1px;height:1px}
+.cap{font:700 1.2rem 'Dancing Script',cursive;margin-top:.4rem;overflow-wrap:anywhere}
+.month{background:var(--panel);border-radius:16px;padding:1.5rem 1rem;min-height:9rem}
+.month strong{display:block;font:400 1.5rem Fraunces,serif;color:var(--gold)}
+.nav{display:flex;justify-content:space-between;margin-top:.8rem}
+.heart{position:fixed;bottom:-2rem;color:var(--rose);pointer-events:none;animation:up 4s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+#gate{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:1rem;padding:24px;text-align:center;background:radial-gradient(circle,#6b2352,#1c0820)}
+#gate .gift{font-size:6rem;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.art{width:100%;display:block;border-radius:16px;margin-bottom:.8rem}
+.lanterns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.lanterns button{font-size:1.8rem;padding:.6rem .9rem;background:var(--panel);border-radius:18px}
+.lanterns button[aria-pressed=true]{background:var(--gold)}
+@media(prefers-reduced-motion:reduce){#gate .gift{animation:none}}
+</style>
+<div id="gate"><div class="gift" aria-hidden="true">🎁</div><p class="script" style="font-size:2.4rem;margin:0;color:var(--gold)">Saijal, this is only for you</p><button id="unwrap">Tap to unwrap ❤️</button></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<p>For my Saijal, from Anshuman</p>
+<h1>Happy New Year, <span id="pet">Anchii</span></h1>
+<p class="script" style="font-size:1.6rem">Another year, and I still choose you.</p>
+<button id="open">Open my letter 💌</button>
+<div class="letter" id="letter" hidden>
+<p class="script" style="font-size:1.8rem;margin:0">My Saijal, my Anchii,</p>
+<p>On 8 July 2026 we had our first deep talk, and something in me knew you were special. Before 2027 begins, I want you to know something. You are my favourite part of every day. You make ordinary moments feel like something I want to keep forever.</p>
+<p>This year I promise to listen more, laugh with you more, stand beside you on hard days and celebrate every little win of yours.</p>
+<p>Happy New Year, my Timmi, my Mithii, my Shonu. ❤️</p>
+<p class="script" style="font-size:1.4rem;text-align:right">Forever yours,<br>Anshuman</p>
+</div>
+<h2>Our 2026</h2>
+<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Illustration of two chat bubbles under the moon"><rect width="320" height="200" fill="#1f1442"/><g fill="#fff"><circle cx="30" cy="30" r="1.5"/><circle cx="90" cy="55" r="1"/><circle cx="160" cy="20" r="1.5"/><circle cx="210" cy="70" r="1"/><circle cx="295" cy="95" r="1.5"/></g><circle cx="270" cy="40" r="22" fill="#ffd58a"/><rect x="30" y="80" width="150" height="46" rx="20" fill="#fffaf6"/><path d="M55 124l-8 18 28-18Z" fill="#fffaf6"/><g fill="#4a1f3d"><circle cx="80" cy="103" r="5"/><circle cx="105" cy="103" r="5"/><circle cx="130" cy="103" r="5"/></g><rect x="140" y="135" width="150" height="46" rx="20" fill="#ff6f91"/><path d="M265 179l10 16-30-16Z" fill="#ff6f91"/><path d="M0 8C-14-2-8-14 0-6 8-14 14-2 0 8Z" fill="#fff" transform="translate(215 158) scale(1.4)"/></svg>
+<div class="month"><strong>8 July 2026</strong>Our first deep talk. <span id="since"></span></div>
+<h2 id="ct">Until our 2027 begins</h2>
+<div class="count"><div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>mins</div><div><b id="s">0</b>secs</div></div>
+<h2>One year of us</h2>
+<div class="month"><strong>Thursday, 8 July 2027</strong><span id="july"></span></div>
+<h2>Pictures of our story</h2>
+<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Illustration of two people holding hands on a hill"><rect width="320" height="200" fill="#1f1442"/><g fill="#fff"><circle cx="30" cy="30" r="1.5"/><circle cx="90" cy="55" r="1"/><circle cx="160" cy="20" r="1.5"/><circle cx="210" cy="70" r="1"/><circle cx="295" cy="95" r="1.5"/></g><circle cx="270" cy="40" r="22" fill="#ffd58a"/><path d="M0 200V165Q160 110 320 165V200Z" fill="#6b2352"/><g fill="#0f0820" stroke="#0f0820" stroke-width="7" stroke-linecap="round"><circle cx="138" cy="90" r="12"/><path d="M138 108V138L128 163M138 138l10 25M138 112l22 18" fill="none"/><circle cx="182" cy="96" r="11"/><path d="M182 112l-12 34h24ZM175 146v16M189 146v16M182 116l-22 14" /></g><path d="M0 8C-14-2-8-14 0-6 8-14 14-2 0 8Z" fill="#ff6f91" transform="translate(160 70) scale(1.6)"/></svg>
+<p style="color:var(--soft)">Tap a frame to add our photo.</p>
+<div class="photos" id="photos"></div>
+<h2>Open my wishes for you</h2>
+<div class="lanterns" id="lanterns"></div>
+<p id="wish" class="script" style="font-size:1.7rem;min-height:5rem" aria-live="polite">Tap a lantern, Timmi</p>
+<h2>Twelve promises</h2>
+<div class="month" aria-live="polite"><strong id="mn"></strong><span id="mp"></span></div>
+<div class="nav"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<h2>Why I love you</h2>
+<p id="why" class="script" style="font-size:1.7rem;min-height:5rem" aria-live="polite">Tap the button…</p>
+<button id="more">Tell me a reason ❤️</button>
+<h2>One last thing, Shonu</h2>
+<p>Close your eyes, make a wish, then tap.</p>
+<button id="boom">Make my wish ✨</button>
+<p id="end" class="script" style="font-size:2rem;color:var(--gold)" aria-live="polite"></p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function hearts(n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='heart';e.textContent='❤';e.style.left=Math.random()*92+'vw';e.style.fontSize=14+Math.random()*24+'px';e.style.animationDelay=Math.random()+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5200)}}
+$('open').onclick=()=>{$('letter').hidden=false;$('open').hidden=true;hearts(35)};
+const start=new Date(2027,0,1),end=new Date(2028,0,1);
+function tick(){const now=new Date();let t=start-now;
+if(t<=0){t=now<end?end-now:0;$('ct').textContent=now<end?'Time left to love you in 2027':'We made 2027 beautiful'}
+const s=Math.floor(t/1000);$('d').textContent=Math.floor(s/86400);$('h').textContent=Math.floor(s/3600)%24;$('m').textContent=Math.floor(s/60)%60;$('s').textContent=s%60}
+tick();setInterval(tick,1000);
+const t0=new Date();t0.setHours(0,0,0,0);const left=Math.round((new Date(2027,6,8)-t0)/864e5);
+$('july').textContent=left>0?left+' days to go, Anchii ❤️':left===0?'It is today, Anchii ❤️':'A day we will always keep ❤️';
+['Our first interaction','8 July, our deep talk','My Anchii\'s smile','My favourite 2026 day','You and me','Into 2027'].forEach((c,i)=>{
+const f=document.createElement('div');f.className='pola';
+f.innerHTML='<label class="frame"><span>+ Add photo</span><img alt="" hidden><input type="file" accept="image/*" aria-label="Add photo"></label><div class="cap" contenteditable="true" aria-label="Caption"></div>';
+const img=f.querySelector('img'),span=f.querySelector('span'),cap=f.querySelector('.cap');
+const show=u=>{img.src=u;img.hidden=false;span.hidden=true};
+const saved=store.get('p'+i);if(saved)show(saved);
+cap.textContent=store.get('c'+i)||c;cap.oninput=()=>store.set('c'+i,cap.textContent);
+f.querySelector('input').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',.8);show(u);store.set('p'+i,u);hearts(10)};im.src=r.result};r.readAsDataURL(file)};
+$('photos').appendChild(f)});
+const P=[['January','A fresh start, hand in hand.'],['February','A date you will never forget.'],['March','I will try to cook your favourite meal.'],['April','A long walk with no phones.'],['May','Ice cream whenever you ask.'],['June','Dancing in the rain together.'],['July','On the 8th, a handwritten letter, just for you.'],['August','A little trip, only us.'],['September','I will cheer loudest for your dreams.'],['October','A cosy movie night, your choice.'],['November','I will tell you why I am thankful for you.'],['December','We look back and plan forever.']];
+let n=0;const draw=()=>{$('mn').textContent=P[n][0];$('mp').textContent=P[n][1]};draw();
+$('prev').onclick=()=>{n=(n+11)%12;draw()};$('next').onclick=()=>{n=(n+1)%12;draw()};
+const W=['Your smile fixes my worst days.','You understand me without words.','Your laugh is my favourite sound.','You are kind even when no one is watching.','With you, I feel at home.','You make me want to be better.'];
+let w=0;$('more').onclick=()=>{$('why').textContent=W[w++%W.length];hearts(8)};
+
+$('unwrap').onclick=()=>{$('gate').hidden=true;hearts(40);fireworks(4)};
+const names=['Anchii','Timmi','Mithii','Shonu','Saijal'];let pn=0;setInterval(()=>{$('pet').textContent=names[++pn%names.length]},2500);
+const since=Math.round((t0-new Date(2026,6,8))/864e5);$('since').textContent=since+' days ago, and I still think about it.';
+['I wish you a year full of reasons to smile.','I wish every dream of yours comes closer.','I wish you good health and peaceful sleep.','I wish we talk for hours, like that day.','I wish I can be your safe place.','I wish 2027 is kind to you, Mithii.'].forEach(t=>{const b=document.createElement('button');b.textContent='🏮';b.setAttribute('aria-label','Open a wish');b.setAttribute('aria-pressed','false');b.onclick=()=>{$('wish').textContent=t;b.setAttribute('aria-pressed','true');hearts(8)};$('lanterns').appendChild(b)});
+const cv=$('sky'),cx=cv.getContext('2d');let bits=[],running=false;
+function fireworks(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
+for(let i=0;i<n;i++)setTimeout(()=>{const x=cv.width*(.15+Math.random()*.7),y=cv.height*(.15+Math.random()*.45),h=Math.random()*360;for(let j=0;j<60;j++){const a=j/60*6.283,v=1+Math.random()*3;bits.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:70,c:'hsl('+h+' 100% 70%)'})}if(!running){running=true;frame()}},i*400)}
+function frame(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(p=>p.l-->0);for(const p of bits){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;cx.globalAlpha=p.l/70;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,3,3)}if(bits.length)requestAnimationFrame(frame);else running=false}
+$('boom').onclick=()=>{fireworks(8);hearts(45);$('end').textContent='Whatever you wished, I hope I get to help it come true. I love you, Saijal.'};
+</script>
